@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShiftWorx</title>
+<style>
+:root{--brand:#0b1728;--brand2:#14304f;--onbrand:#ffffff;--accent:#dc2626;--accent2:#fbbf24;--bg:#0b1017;--surface:#131b29;--ink:#e9eef5;--ink2:#c3cedd;--muted:#8b98ac;--line:#243145;--chip:#1a2639;}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: Roboto, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: var(--bg); color: var(--ink);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+a { color: var(--accent); }
+.hero {
+  background: linear-gradient(150deg, var(--brand) 0%, var(--brand2) 100%);
+  color: var(--onbrand); padding: 26px 20px 22px; text-align: center;
+}
+.hero img.logo { width: 92px; height: 92px; object-fit: contain; border-radius: 20px;
+  background: rgba(255,255,255,.12); padding: 8px; }
+.hero h1 { font-size: 24px; line-height: 1.15; margin-top: 10px; letter-spacing: .2px; }
+.hero p.tag { opacity: .92; font-size: 14.5px; margin-top: 6px; line-height: 1.35; }
+.hero .pill { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.16); font-size: 12.5px; font-weight: 600; letter-spacing: .3px; }
+main { padding: 16px 14px 8px; max-width: 680px; margin: 0 auto; }
+.view { display: none; }
+.view.active { display: block; }
+h2.sec { font-size: 17px; margin: 18px 2px 10px; color: var(--ink); }
+h2.sec:first-child { margin-top: 2px; }
+.sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin: 0 2px 12px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 14px; text-align: left; cursor: pointer; width: 100%;
+  box-shadow: 0 1px 3px rgba(16,24,40,.06);
+}
+.tile .ic { font-size: 24px; display: block; margin-bottom: 8px; }
+.tile .t { font-size: 15.5px; font-weight: 700; color: var(--ink); display: block; }
+.tile .d { font-size: 12.5px; color: var(--muted); display: block; margin-top: 3px; line-height: 1.35; }
+.tile:active { transform: scale(.985); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(16,24,40,.06);
+}
+.card h3 { font-size: 16px; margin-bottom: 6px; }
+.card p { font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.btn {
+  display: inline-block; background: var(--accent); color: #fff; border: none;
+  font-size: 15px; font-weight: 700; padding: 13px 18px; border-radius: 12px;
+  cursor: pointer; text-align: center; width: 100%;
+}
+.btn.alt { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.small { width: auto; padding: 9px 14px; font-size: 13.5px; }
+.btnrow { display: flex; gap: 10px; margin-top: 12px; }
+.btnrow .btn { flex: 1; }
+.feeditem { display: flex; gap: 12px; }
+.feeditem img { width: 74px; height: 74px; border-radius: 12px; object-fit: cover; background: var(--line); flex: none; }
+.feeditem .when { font-size: 11.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.feeditem h3 { font-size: 15px; margin: 2px 0 4px; }
+.feeditem p { font-size: 13px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .4px;
+  padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff; vertical-align: 2px; }
+.badge.soft { background: var(--chip); color: var(--accent); }
+.deckgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.deck { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; }
+.deck img { width: 100%; aspect-ratio: 1/1.25; object-fit: cover; display: block; background: var(--line); }
+.deck .dn { padding: 10px 12px 4px; font-weight: 700; font-size: 14px; line-height: 1.25; }
+.deck .dp { padding: 0 12px 12px; font-size: 12px; color: var(--muted); }
+.prod { display: flex; gap: 12px; align-items: center; }
+.prod img { width: 70px; height: 70px; border-radius: 12px; object-fit: cover; background: var(--line); flex: none; }
+.prod .pn { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.prod .pp { color: var(--accent); font-weight: 800; font-size: 14px; margin-top: 2px; }
+.prod .heart { margin-left: auto; font-size: 24px; background: none; border: none; cursor: pointer; padding: 8px; }
+label.f { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; }
+input, select, textarea {
+  width: 100%; font-size: 16px; padding: 12px; border: 1.5px solid var(--line);
+  border-radius: 12px; background: var(--surface); color: var(--ink); font-family: inherit;
+}
+textarea { min-height: 92px; resize: vertical; }
+.kv { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.kv:last-child { border-bottom: none; }
+.kv b { text-align: right; }
+.kv span { color: var(--muted); }
+ul.tight { margin: 6px 0 6px 18px; font-size: 14px; line-height: 1.55; color: var(--ink2); }
+.note { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 10px; }
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px);
+  background: #14202e; color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 14px;
+  opacity: 0; transition: all .25s; z-index: 60; max-width: 88vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.ecardprev { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.ecardprev img { width: 100%; display: block; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+.chip { padding: 9px 13px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--surface); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.breathwrap { text-align: center; padding: 14px 0 4px; }
+.breathcircle {
+  width: 190px; height: 190px; margin: 10px auto; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--accent2), var(--accent));
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  font-size: 19px; font-weight: 700; transition: transform 1s ease-in-out;
+  box-shadow: 0 12px 34px rgba(16,24,40,.22); padding: 18px; text-align: center; line-height: 1.3;
+}
+.breathmeta { font-size: 14px; color: var(--muted); min-height: 22px; }
+.streak { font-size: 15px; font-weight: 800; color: var(--accent); }
+.bodymap { display: flex; gap: 8px; justify-content: center; }
+.bodymap svg { width: 47%; max-width: 210px; height: auto; }
+.zone { fill: var(--chip); stroke: var(--accent); stroke-width: 1.4; cursor: pointer; }
+.zone.on { fill: var(--accent); }
+.zonetext { font-size: 10.5px; fill: var(--muted); text-anchor: middle; font-weight: 600; }
+.foot { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 24px 8px; line-height: 1.5; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" id="heroLogo" alt="">
+  <h1 id="heroName"></h1>
+  <p class="tag" id="heroTag"></p>
+  <div><span class="pill" id="heroPill"></span></div>
+</header>
+<main>
+  <section class="view" id="view-home">
+    <div class="grid" id="tiles"></div>
+    <div id="homeFeatures"></div>
+    <h2 class="sec" id="latestTitle">Latest</h2>
+    <div id="homeLatest"></div>
+  </section>
+  <section class="view" id="view-whatsnew">
+    <h2 class="sec">What's new</h2>
+    <p class="sub" id="whatsnewSub"></p>
+    <div id="feedList"></div>
+    <button class="btn alt" id="feedRefresh">Check for updates</button>
+  </section>
+  <section class="view" id="view-essentials">
+    <h2 class="sec">Essentials — works offline</h2>
+    <p class="sub">The facts that matter, saved in the app: no connection needed.</p>
+    <div id="essentialsBody"></div>
+  </section>
+  <section class="view" id="view-decks">
+    <h2 class="sec">The deck lineup</h2>
+    <p class="sub">Twenty full custom decks — 54 cards plus 2 jokers each, with its own card back and tuck box. Artwork is complete; the print run is next, so decks aren't on sale yet. Tap a deck to see its faces on the site.</p>
+    <div class="deckgrid" id="deckGrid"></div>
+  </section>
+  <section class="view" id="view-ecard">
+    <h2 class="sec">Send a free e-card</h2>
+    <p class="sub">Pick a design, write your message, and send it free through Messages, WhatsApp, mail — whatever you use. Want it printed and mailed for real? That's the $5.99 card in the shop.</p>
+    <div class="chips" id="ecardDesigns"></div>
+    <div class="ecardprev"><img id="ecardImg" alt="E-card design"></div>
+    <label class="f" for="ecardMsg">Your message</label>
+    <textarea id="ecardMsg" maxlength="220" placeholder="Write it like you'd say it at the station table…"></textarea>
+    <label class="f" for="ecardFrom">From</label>
+    <input id="ecardFrom" maxlength="40" placeholder="Your name or crew">
+    <div class="btnrow">
+      <button class="btn" id="ecardSend">Send e-card</button>
+    </div>
+    <p class="note">The e-card carries the 1st Responder Cards name and shop link — send one and the whole crew finds the store.</p>
+  </section>
+  <section class="view" id="view-reminders">
+    <h2 class="sec" id="remindersTitle">Occasion reminders</h2>
+    <p class="sub" id="remindersSub"></p>
+    <div id="reminderList"></div>
+    <div class="card">
+      <h3>Add a reminder</h3>
+      <label class="f" for="remType">Occasion</label>
+      <select id="remType"></select>
+      <label class="f" for="remWho">Who is it for?</label>
+      <input id="remWho" maxlength="50" placeholder="Name or crew">
+      <label class="f" for="remDate">Date</label>
+      <input id="remDate" type="date">
+      <label class="f" for="remLead">Remind me</label>
+      <select id="remLead">
+        <option value="7">7 days before — time to order a card</option>
+        <option value="14">14 days before</option>
+        <option value="30">30 days before</option>
+      </select>
+      <div class="btnrow"><button class="btn" id="remSave">Save reminder</button></div>
+      <p class="note">Reminders live on this phone and fire even if the app is closed. One nudge per occasion — no spam, ever.</p>
+    </div>
+  </section>
+  <section class="view" id="view-breathe">
+    <h2 class="sec">Take a reset</h2>
+    <p class="sub">Guided breathing, the way we'd run it between calls. Pick a pattern and follow the circle.</p>
+    <div class="chips" id="breathPatterns"></div>
+    <div class="breathwrap">
+      <div class="breathcircle" id="breathCircle">Ready</div>
+      <div class="breathmeta" id="breathMeta"></div>
+      <p class="streak" id="breathStreak"></p>
+      <div class="btnrow">
+        <button class="btn" id="breathStart">Start</button>
+        <button class="btn alt hidden" id="breathStop">Stop</button>
+      </div>
+      <p class="note">The Two-Minute Reset is one full guided session — about two minutes of paced breathing. Sessions count toward your daily streak.</p>
+    </div>
+  </section>
+  <section class="view" id="view-schedule">
+    <h2 class="sec">Workshops & planning</h2>
+    <p class="sub">Public workshops and event openings appear here and arrive as notifications. Planning a wellness day for your team? Put your date on the calendar and request the quote.</p>
+    <div id="eventList"></div>
+    <div class="card">
+      <h3>Plan your wellness day</h3>
+      <label class="f" for="planDate">Pick a target date</label>
+      <input id="planDate" type="date">
+      <div class="btnrow">
+        <button class="btn" id="planCal">Add to calendar</button>
+        <button class="btn alt" id="planQuote">Request quote</button>
+      </div>
+      <p class="note">Adding the date saves a calendar entry with the quote link inside — send the request whenever you're ready.</p>
+    </div>
+  </section>
+  <section class="view" id="view-bodymap">
+    <h2 class="sec">Where does it hurt?</h2>
+    <p class="sub">Tap the area that needs work. We'll point you to the focus, the techniques that fit, and the session length most clients pick — then booking is one tap.</p>
+    <div class="bodymap" id="bodymap"></div>
+    <div id="zoneResult"></div>
+  </section>
+  <section class="view" id="view-rebook">
+    <h2 class="sec">Book & rebook</h2>
+    <p class="sub">By appointment only — two taps and you're on the books.</p>
+    <div id="rebookBody"></div>
+    <div class="card">
+      <h3>Appointment reminder</h3>
+      <p>Booked already? Set a reminder and we'll nudge you before your session, with the before-care notes attached.</p>
+      <label class="f" for="apptWhen">Appointment date & time</label>
+      <input id="apptWhen" type="datetime-local">
+      <div class="btnrow"><button class="btn" id="apptSave">Set reminder</button></div>
+    </div>
+  </section>
+  <section class="view" id="view-care">
+    <h2 class="sec">Before & after care</h2>
+    <div id="careBody"></div>
+  </section>
+  <section class="view" id="view-drops">
+    <h2 class="sec">Drops calendar</h2>
+    <p class="sub">Timed launches, live drop nights and fundraiser drops — announced here, with a notification when each one opens.</p>
+    <div id="dropList"></div>
+  </section>
+  <section class="view" id="view-wishlist">
+    <h2 class="sec">Wishlist</h2>
+    <p class="sub">Heart the gear you're watching. If a wishlisted item drops in price or comes back in stock, the app tells you — that's the whole point of the list.</p>
+    <div id="wishList"></div>
+    <h2 class="sec">Featured right now</h2>
+    <div id="prodList"></div>
+  </section>
+  <section class="view" id="view-track">
+    <h2 class="sec">Track my order</h2>
+    <div class="card">
+      <h3>Orders live in your ShiftWorx account</h3>
+      <p>ShiftWorx orders are made to order and tracked in your store account — sign in and your orders, statuses and shop messages are all there. The button below opens your account inside the app.</p>
+      <div class="btnrow"><button class="btn" id="trackOpen">Open my account</button></div>
+      <p class="note">No separate tracking number to chase: print-on-demand orders show their production and shipping status right on the order page.</p>
+    </div>
+  </section>
+  <section class="view" id="view-apponly">
+    <h2 class="sec">App-only</h2>
+    <p class="sub" id="apponlySub"></p>
+    <div id="apponlyList"></div>
+  </section>
+</main>
+<div class="foot" id="footNote"></div>
+<div class="toast" id="toast"></div>
+<canvas id="ecardCanvas" width="1110" height="720" class="hidden"></canvas>
+<script>
+window.APPDATA = {"name": "ShiftWorx", "tagline": "Responder-made gear. Station stores. Verified fundraiser drops. The marketplace built for firefighters, EMS, police, dispatch and the families behind them.", "pill": "1,500+ LISTINGS \u00b7 $0 LISTING FEES \u00b7 VERIFIED SHOPS", "whatsnewSub": "New drops, restocks and fundraiser launches \u2014 announced here, and pushed to your phone when they land.", "apponlySub": "App-exclusive design drops and app-only discount codes are announced in the app first. When one is live, it appears below.", "latestEmpty": "Drops and restocks land here.", "foot": "ShiftWorx \u00b7 The responder-made marketplace<br>shiftworx.net \u00b7 Verified responder sellers only", "trackUrl": "https://www.shiftworx.net/login", "tiles": [{"icon": "\ud83d\uded2", "label": "Marketplace", "desc": "1,500+ responder-made listings", "url": "https://www.shiftworx.net/marketplace"}, {"icon": "\ud83d\uddd3\ufe0f", "label": "Drops calendar", "desc": "Timed launches & live drop nights", "view": "drops"}, {"icon": "\u2764\ufe0f", "label": "Wishlist", "desc": "Price-drop & restock alerts on your gear", "view": "wishlist"}, {"icon": "\ud83c\udf97\ufe0f", "label": "Fundraisers", "desc": "Department & memorial campaigns, verified", "url": "https://www.shiftworx.net/fundraisers"}, {"icon": "\ud83c\udfea", "label": "Station stores", "desc": "Crew stores & responder-owned shops", "url": "https://www.shiftworx.net/businesses"}, {"icon": "\ud83d\udce6", "label": "Track my order", "desc": "Order status in your store account", "view": "track"}, {"icon": "\ud83d\udccd", "label": "Local support", "desc": "Responder shops & drops near you", "url": "https://www.shiftworx.net/local"}, {"icon": "\u2b50", "label": "App-only drops", "desc": "Exclusive designs & codes, app first", "view": "apponly"}], "homeCards": [{"title": "The wishlist that watches prices", "text": "Heart the gear you're eyeing and the app does the watching: if a wishlisted item drops in price or comes back in stock, you get the notification. No refreshing product pages at 0300.", "cta": "Start a wishlist", "view": "wishlist"}, {"title": "Sell where your people already are", "text": "Responder-owned shop? Listing is free \u2014 $0 listing fees, no renewal fees. Open a station store for crew orders and fundraiser drops without holding inventory.", "cta": "Open your shop", "url": "https://www.shiftworx.net/apply"}, {"title": "Fundraisers with context", "text": "Department and memorial campaigns get their own verified treatment, so buyers know exactly who they're supporting.", "cta": "See fundraisers", "url": "https://www.shiftworx.net/fundraisers"}], "essentialsHtml": "<div class='card'><h3>The marketplace, by the numbers</h3><div class='kv'><span>Active listings (live count, Dec 2026)</span><b>1,578</b></div><div class='kv'><span>Listing fees</span><b>$0 \u2014 always</b></div><div class='kv'><span>Sellers</span><b>Verified responders & responder-owned shops</b></div></div><div class='card'><h3>Categories</h3><div class='kv'><span>Shirts</span><b>925 listings</b></div><div class='kv'><span>Hoodies</span><b>277 listings</b></div><div class='kv'><span>Tumblers & Mugs</span><b>174 listings</b></div><div class='kv'><span>Phone Cases</span><b>67 listings</b></div><div class='kv'><span>Stickers & Decals</span><b>66 listings</b></div><div class='kv'><span>Station Signs</span><b>23 listings</b></div><div class='kv'><span>Start Here \u2014 Best of ShiftWorx</span><b>12 listings</b></div><div class='kv'><span>Posters</span><b>6 listings</b></div></div><div class='card'><h3>How buying works</h3><p>Browse the marketplace or a station store, check out on the site, and your gear is made to order and shipped to you \u2014 most products are print-on-demand, so nothing sits in a warehouse. Order status lives in your ShiftWorx account (Track My Order, above). Sellers are reviewed as firefighters, EMS, police, dispatchers, military, nurses, departments or public-safety families.</p></div><div class='card'><h3>How selling works</h3><p>Apply as a seller, list handmade goods, digital products or Printify drops, and build a shop around the community you already understand. No listing fees and no renewal fees \u2014 platform fees apply only when you sell. Station stores collect crew sizes and run fundraiser drops from one link.</p></div>", "products": [{"productId": "born-for-the-fire-firefighter-tee-5562421-69c1cfd54aa3e6edb0074e26", "type": "product", "title": "Born for the Fire - FIREFIGHTER Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cfd54aa3e6edb0074e26/12100/92570/born-for-the-fire-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/born-for-the-fire-firefighter-tee-5562421-69c1cfd54aa3e6edb0074e26", "cta": "View product"}, {"productId": "born-to-battle-firefighter-tee-5562421-69c1cf349057d175bc0a48f8", "type": "product", "title": "Born to Battle - Firefighter Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cf349057d175bc0a48f8/12100/92570/born-to-battle-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/born-to-battle-firefighter-tee-5562421-69c1cf349057d175bc0a48f8", "cta": "View product"}, {"productId": "firefighter-tee-ready-brave-dark-humor-gear-5562421-69c1cf609592b8375f02aa72", "type": "product", "title": "Firefighter Tee - Ready & Brave, Dark Humor Gear", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cf609592b8375f02aa72/12100/92570/firefighter-tee-ready-brave-dark-humor-gear.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/firefighter-tee-ready-brave-dark-humor-gear-5562421-69c1cf609592b8375f02aa72", "cta": "View product"}, {"productId": "firefighter-the-thin-red-line-dark-humor-tee-5562421-69c1d121d637137fdc092043", "type": "product", "title": "FIREFIGHTER: The Thin Red Line - Dark Humor Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1d121d637137fdc092043/12100/92570/firefighter-the-thin-red-line-dark-humor-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/firefighter-the-thin-red-line-dark-humor-tee-5562421-69c1d121d637137fdc092043", "cta": "View product"}, {"productId": "grit-glory-firefighter-battle-flag-poster-12x16-5562421-69c1b935b6066cd852067bd7", "type": "product", "title": "Grit & Glory: Firefighter Battle Flag Poster 12x16", "priceCents": 2999, "category": "Posters", "img": "https://images-api.printify.com/mockup/69c1b935b6066cd852067bd7/114557/106501/grit-glory-firefighter-battle-flag-poster-12x16.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/grit-glory-firefighter-battle-flag-poster-12x16-5562421-69c1b935b6066cd852067bd7", "cta": "View product"}, {"productId": "legends-born-in-heat-firefighter-tee-5562421-69c1d0992cba662fc405e5c2", "type": "product", "title": "Legends Born in Heat Firefighter Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1d0992cba662fc405e5c2/12100/92570/legends-born-in-heat-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/legends-born-in-heat-firefighter-tee-5562421-69c1d0992cba662fc405e5c2", "cta": "View product"}, {"productId": "protecting-the-line-firefighter-dark-humor-tee-5562421-69c1cf99ecbeda4620099a4e", "type": "product", "title": "Protecting the Line - Firefighter Dark Humor Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cf99ecbeda4620099a4e/12100/92570/protecting-the-line-firefighter-dark-humor-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/protecting-the-line-firefighter-dark-humor-tee-5562421-69c1cf99ecbeda4620099a4e", "cta": "View product"}, {"productId": "thin-red-the-brave-few-firefighter-tee-5562421-69c1d06ca8f71bb2cd0750d6", "type": "product", "title": "Thin Red: The Brave Few Firefighter Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1d06ca8f71bb2cd0750d6/12100/92570/thin-red-the-brave-few-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/thin-red-the-brave-few-firefighter-tee-5562421-69c1d06ca8f71bb2cd0750d6", "cta": "View product"}, {"productId": "10-year-aged-hand-sanitizer-humor-tee-5562421-69c17d7b4aa3e6edb0074255", "type": "product", "title": "10 Year Aged Hand Sanitizer Humor Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c17d7b4aa3e6edb0074255/12100/92570/10-year-aged-hand-sanitizer-humor-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/10-year-aged-hand-sanitizer-humor-tee-5562421-69c17d7b4aa3e6edb0074255", "cta": "View product"}, {"productId": "10-4-is-my-love-language-hoodie-5562421-6b01d0c3a74275de1e0dcb7f", "type": "product", "title": "10-4 Is My Love Language Hoodie", "priceCents": 4999, "category": "Hoodies", "img": "https://images-api.printify.com/mockup/6b01d0c3a74275de1e0dcb7f/32920/98424/10-4-is-my-love-language-hoodie.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/10-4-is-my-love-language-hoodie-5562421-6b01d0c3a74275de1e0dcb7f", "cta": "View product"}, {"productId": "10-4-is-my-love-language-mug-5562421-6b01c0a658aec31c680e0128", "type": "product", "title": "10-4 Is My Love Language Mug", "priceCents": 1999, "category": "Tumblers & Mugs", "img": "https://images-api.printify.com/mockup/6b01c0a658aec31c680e0128/33719/6400/10-4-is-my-love-language-mug.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/10-4-is-my-love-language-mug-5562421-6b01c0a658aec31c680e0128", "cta": "View product"}, {"productId": "10-4-is-my-love-language-tee-5562421-6b01d0b5e57d85ae22055b55", "type": "product", "title": "10-4 Is My Love Language Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/6b01d0b5e57d85ae22055b55/12124/102005/10-4-is-my-love-language-tee.jpg?camera_label=front-2", "url": "https://www.shiftworx.net/product/10-4-is-my-love-language-tee-5562421-6b01d0b5e57d85ae22055b55", "cta": "View product"}, {"productId": "12-hour-shifts-are-my-therapy-5562421-69c1a5d9a36d67fd1703bd72", "type": "product", "title": "12-Hour Shifts Are My Therapy", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1a5d9a36d67fd1703bd72/12100/92570/12-hour-shifts-are-my-therapy.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/12-hour-shifts-are-my-therapy-5562421-69c1a5d9a36d67fd1703bd72", "cta": "View product"}, {"productId": "12-hour-shifts-tee-raw-humor-for-first-responders-5562421-69c19992e21a88ecb505378b", "type": "product", "title": "12-Hour Shifts Tee - Raw Humor for First Responders", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c19992e21a88ecb505378b/12100/92570/12-hour-shifts-tee-raw-humor-for-first-responders.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/12-hour-shifts-tee-raw-humor-for-first-responders-5562421-69c19992e21a88ecb505378b", "cta": "View product"}], "slug": "shiftworx", "logo": "brand.png", "feedSeed": {"brand": "ShiftWorx", "items": [{"id": "apponly-drops", "type": "drop", "appOnly": true, "title": "App-only drops & codes live here", "body": "App-exclusive designs and app-only discount codes are announced in this app first. When one opens, it appears here \u2014 code included.", "url": "view:apponly", "cta": "Open app-only"}, {"id": "fundraiser-verified", "type": "new", "title": "Verified fundraiser drops", "body": "Department and memorial campaigns run as verified drops on ShiftWorx \u2014 see who's being supported before you buy.", "url": "https://www.shiftworx.net/fundraisers", "cta": "See fundraisers"}, {"id": "station-store-kit", "type": "new", "title": "Station store in a box", "body": "One link for crew orders, fundraiser drops, sponsors and QR promo kits \u2014 no inventory to hold.", "url": "https://www.shiftworx.net/apply", "cta": "Build a station store"}, {"productId": "born-for-the-fire-firefighter-tee-5562421-69c1cfd54aa3e6edb0074e26", "type": "product", "title": "Born for the Fire - FIREFIGHTER Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cfd54aa3e6edb0074e26/12100/92570/born-for-the-fire-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/born-for-the-fire-firefighter-tee-5562421-69c1cfd54aa3e6edb0074e26", "cta": "View product"}, {"productId": "born-to-battle-firefighter-tee-5562421-69c1cf349057d175bc0a48f8", "type": "product", "title": "Born to Battle - Firefighter Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cf349057d175bc0a48f8/12100/92570/born-to-battle-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/born-to-battle-firefighter-tee-5562421-69c1cf349057d175bc0a48f8", "cta": "View product"}, {"productId": "firefighter-tee-ready-brave-dark-humor-gear-5562421-69c1cf609592b8375f02aa72", "type": "product", "title": "Firefighter Tee - Ready & Brave, Dark Humor Gear", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cf609592b8375f02aa72/12100/92570/firefighter-tee-ready-brave-dark-humor-gear.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/firefighter-tee-ready-brave-dark-humor-gear-5562421-69c1cf609592b8375f02aa72", "cta": "View product"}, {"productId": "firefighter-the-thin-red-line-dark-humor-tee-5562421-69c1d121d637137fdc092043", "type": "product", "title": "FIREFIGHTER: The Thin Red Line - Dark Humor Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1d121d637137fdc092043/12100/92570/firefighter-the-thin-red-line-dark-humor-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/firefighter-the-thin-red-line-dark-humor-tee-5562421-69c1d121d637137fdc092043", "cta": "View product"}, {"productId": "grit-glory-firefighter-battle-flag-poster-12x16-5562421-69c1b935b6066cd852067bd7", "type": "product", "title": "Grit & Glory: Firefighter Battle Flag Poster 12x16", "priceCents": 2999, "category": "Posters", "img": "https://images-api.printify.com/mockup/69c1b935b6066cd852067bd7/114557/106501/grit-glory-firefighter-battle-flag-poster-12x16.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/grit-glory-firefighter-battle-flag-poster-12x16-5562421-69c1b935b6066cd852067bd7", "cta": "View product"}, {"productId": "legends-born-in-heat-firefighter-tee-5562421-69c1d0992cba662fc405e5c2", "type": "product", "title": "Legends Born in Heat Firefighter Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1d0992cba662fc405e5c2/12100/92570/legends-born-in-heat-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/legends-born-in-heat-firefighter-tee-5562421-69c1d0992cba662fc405e5c2", "cta": "View product"}, {"productId": "protecting-the-line-firefighter-dark-humor-tee-5562421-69c1cf99ecbeda4620099a4e", "type": "product", "title": "Protecting the Line - Firefighter Dark Humor Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1cf99ecbeda4620099a4e/12100/92570/protecting-the-line-firefighter-dark-humor-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/protecting-the-line-firefighter-dark-humor-tee-5562421-69c1cf99ecbeda4620099a4e", "cta": "View product"}, {"productId": "thin-red-the-brave-few-firefighter-tee-5562421-69c1d06ca8f71bb2cd0750d6", "type": "product", "title": "Thin Red: The Brave Few Firefighter Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1d06ca8f71bb2cd0750d6/12100/92570/thin-red-the-brave-few-firefighter-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/thin-red-the-brave-few-firefighter-tee-5562421-69c1d06ca8f71bb2cd0750d6", "cta": "View product"}, {"productId": "10-year-aged-hand-sanitizer-humor-tee-5562421-69c17d7b4aa3e6edb0074255", "type": "product", "title": "10 Year Aged Hand Sanitizer Humor Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c17d7b4aa3e6edb0074255/12100/92570/10-year-aged-hand-sanitizer-humor-tee.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/10-year-aged-hand-sanitizer-humor-tee-5562421-69c17d7b4aa3e6edb0074255", "cta": "View product"}, {"productId": "10-4-is-my-love-language-hoodie-5562421-6b01d0c3a74275de1e0dcb7f", "type": "product", "title": "10-4 Is My Love Language Hoodie", "priceCents": 4999, "category": "Hoodies", "img": "https://images-api.printify.com/mockup/6b01d0c3a74275de1e0dcb7f/32920/98424/10-4-is-my-love-language-hoodie.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/10-4-is-my-love-language-hoodie-5562421-6b01d0c3a74275de1e0dcb7f", "cta": "View product"}, {"productId": "10-4-is-my-love-language-mug-5562421-6b01c0a658aec31c680e0128", "type": "product", "title": "10-4 Is My Love Language Mug", "priceCents": 1999, "category": "Tumblers & Mugs", "img": "https://images-api.printify.com/mockup/6b01c0a658aec31c680e0128/33719/6400/10-4-is-my-love-language-mug.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/10-4-is-my-love-language-mug-5562421-6b01c0a658aec31c680e0128", "cta": "View product"}, {"productId": "10-4-is-my-love-language-tee-5562421-6b01d0b5e57d85ae22055b55", "type": "product", "title": "10-4 Is My Love Language Tee", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/6b01d0b5e57d85ae22055b55/12124/102005/10-4-is-my-love-language-tee.jpg?camera_label=front-2", "url": "https://www.shiftworx.net/product/10-4-is-my-love-language-tee-5562421-6b01d0b5e57d85ae22055b55", "cta": "View product"}, {"productId": "12-hour-shifts-are-my-therapy-5562421-69c1a5d9a36d67fd1703bd72", "type": "product", "title": "12-Hour Shifts Are My Therapy", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c1a5d9a36d67fd1703bd72/12100/92570/12-hour-shifts-are-my-therapy.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/12-hour-shifts-are-my-therapy-5562421-69c1a5d9a36d67fd1703bd72", "cta": "View product"}, {"productId": "12-hour-shifts-tee-raw-humor-for-first-responders-5562421-69c19992e21a88ecb505378b", "type": "product", "title": "12-Hour Shifts Tee - Raw Humor for First Responders", "priceCents": 2999, "category": "Shirts", "img": "https://images-api.printify.com/mockup/69c19992e21a88ecb505378b/12100/92570/12-hour-shifts-tee-raw-humor-for-first-responders.jpg?camera_label=front", "url": "https://www.shiftworx.net/product/12-hour-shifts-tee-raw-humor-for-first-responders-5562421-69c19992e21a88ecb505378b", "cta": "View product"}]}};
+</script>
+<script>
+(function () {
+  var A = window.APPDATA;
+  var SLUG = A.slug;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2600); }
+  function bridge() { return window.AndroidBridge || null; }
+  function go(url) { window.location.href = url; }
+  function openView(name) { showView(name); }
+  window.__openView = openView;
+  window.__goHome = function () { showView("home"); };
+  window.PRBack = function () { showView("home"); };
+  window.__openDeepLink = function (url) {
+    if (!url) return;
+    if (url.indexOf("view:") === 0) { showView(url.slice(5)); return; }
+    go(url);
+  };
+  window.__onNativeResume = function () {};
+  window.__onReviewResult = function () {};
+
+  /* ---------- router ---------- */
+  var VIEWS = ["home","whatsnew","essentials","decks","ecard","reminders","breathe","schedule","bodymap","rebook","care","drops","wishlist","track","apponly"];
+  function showView(name) {
+    if (VIEWS.indexOf(name) < 0) name = "home";
+    VIEWS.forEach(function (v) { var el = $("view-" + v); if (el) el.classList.toggle("active", v === name); });
+    try { if (bridge() && bridge().setSubScreen) bridge().setSubScreen(name !== "home"); } catch (e) {}
+    if (name === "whatsnew" && window.NotifyBridge && NotifyBridge.markAllSeen) { try { NotifyBridge.markAllSeen(); } catch (e) {} }
+    window.scrollTo(0, 0);
+    try { history.replaceState(null, "", "#view=" + name); } catch (e) {}
+  }
+
+  /* ---------- review gate (fleet standard) ---------- */
+  var XP_SEEN = SLUG + "_xp_sessions", XP_LAST = SLUG + "_xp_last", XP_SHOWN = SLUG + "_xp_shown", XP_COUNT = SLUG + "_xp_count";
+  var XP = {
+    init: function () { try { localStorage.setItem(XP_SEEN, String((parseInt(localStorage.getItem(XP_SEEN) || "0", 10) || 0) + 1)); } catch (e) {} },
+    eligible: function () {
+      try {
+        if ((parseInt(localStorage.getItem(XP_COUNT) || "0", 10) || 0) < 3) return false;
+        if ((parseInt(localStorage.getItem(XP_SHOWN) || "0", 10) || 0) >= 2) return false;
+        var last = parseInt(localStorage.getItem(XP_LAST) || "0", 10) || 0;
+        if (last && Date.now() - last < 30 * 24 * 3600 * 1000) return false;
+      } catch (e) { return false; }
+      return true;
+    },
+    success: function () {
+      try { localStorage.setItem(XP_COUNT, String((parseInt(localStorage.getItem(XP_COUNT) || "0", 10) || 0) + 1)); } catch (e) {}
+      if (!this.eligible()) return;
+      if (!(window.ReviewBridge && ReviewBridge.requestReview)) return;
+      try {
+        localStorage.setItem(XP_LAST, String(Date.now()));
+        localStorage.setItem(XP_SHOWN, String((parseInt(localStorage.getItem(XP_SHOWN) || "0", 10) || 0) + 1));
+      } catch (e) {}
+      try { ReviewBridge.requestReview(); } catch (e) {}
+    }
+  };
+  XP.init();
+  function coreAction() { XP.success(); }
+
+  /* ---------- feed ---------- */
+  var feed = A.feedSeed || { items: [] };
+  function loadFeed() {
+    try {
+      if (window.NotifyBridge && NotifyBridge.getFeedJson) {
+        var raw = NotifyBridge.getFeedJson();
+        if (raw) { var parsed = JSON.parse(raw); if (parsed && parsed.items) feed = parsed; }
+      }
+    } catch (e) {}
+  }
+  window.__onFeedUpdated = function () { loadFeed(); renderFeed(); };
+  function feedItems(types) {
+    return (feed.items || []).filter(function (it) { return !types || types.indexOf(it.type) >= 0; });
+  }
+  function itemCard(it, opts) {
+    opts = opts || {};
+    var when = it.type ? it.type.replace(/_/g, " ") : "update";
+    var html = '<div class="card"><div class="feeditem">';
+    if (it.img) html += '<img src="' + esc(it.img) + '" alt="" onerror="this.style.display=\'none\'">';
+    html += '<div><span class="when">' + esc(when) + '</span>' +
+      (it.appOnly ? ' <span class="badge">APP-ONLY</span>' : '') +
+      '<h3>' + esc(it.title) + '</h3><p>' + esc(it.body || "") + '</p>';
+    if (it.priceCents) html += '<p class="pp" style="color:var(--accent);font-weight:800;margin-top:4px">$' + (it.priceCents / 100).toFixed(2) + '</p>';
+    html += '</div></div>';
+    if (it.url) html += '<div class="btnrow"><button class="btn small" data-go="' + esc(it.url) + '">' + esc(it.cta || "Open") + '</button></div>';
+    html += '</div>';
+    return html;
+  }
+  function bindGoButtons(root) {
+    root.querySelectorAll("[data-go]").forEach(function (b) {
+      b.addEventListener("click", function () { go(b.getAttribute("data-go")); });
+    });
+  }
+  function renderFeed() {
+    var all = feedItems(null);
+    $("feedList").innerHTML = all.length ? all.map(function (it) { return itemCard(it); }).join("") :
+      '<div class="card"><p>Nothing new right now — new drops, offers and openings land here first.</p></div>';
+    bindGoButtons($("feedList"));
+    var latest = all.slice(0, 3);
+    $("homeLatest").innerHTML = latest.length ? latest.map(function (it) { return itemCard(it); }).join("") :
+      '<div class="card"><p>' + esc(A.latestEmpty || "News and drops land here.") + '</p></div>';
+    bindGoButtons($("homeLatest"));
+    var ao = all.filter(function (it) { return it.appOnly; });
+    if (ao.length) {
+      $("apponlyList").innerHTML = ao.map(function (it) { return itemCard(it); }).join("");
+    } else if (A.apponlyFallback) {
+      $("apponlyList").innerHTML = '<div class="card"><h3>' + esc(A.apponlyFallback.title) + '</h3><p>' +
+        esc(A.apponlyFallback.text) + '</p><div class="btnrow"><button class="btn" data-go="' +
+        esc(A.apponlyFallback.url) + '">' + esc(A.apponlyFallback.cta) + '</button></div></div>';
+    }
+    bindGoButtons($("apponlyList"));
+    var drops = feedItems(["drop", "event"]);
+    if ($("dropList")) {
+      $("dropList").innerHTML = drops.length ? drops.map(function (it) { return itemCard(it); }).join("") :
+        '<div class="card"><p>No drops on the calendar right now. When the next launch is scheduled, it appears here first — with a notification the moment it opens.</p></div>';
+      bindGoButtons($("dropList"));
+    }
+    var events = feedItems(["event", "offer"]);
+    if ($("eventList")) {
+      $("eventList").innerHTML = events.length ? events.map(function (it) { return itemCard(it); }).join("") :
+        '<div class="card"><p>No public workshops are scheduled right now. Private office and event bookings run every week — request a quote below and we will build yours.</p></div>';
+      bindGoButtons($("eventList"));
+    }
+    renderProducts();
+  }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    $("heroLogo").src = A.logo;
+    $("heroName").textContent = A.name;
+    $("heroTag").textContent = A.tagline;
+    $("heroPill").textContent = A.pill;
+    $("footNote").innerHTML = A.foot || "";
+    $("whatsnewSub").textContent = A.whatsnewSub || "";
+    $("apponlySub").textContent = A.apponlySub || "";
+    var tiles = $("tiles");
+    tiles.innerHTML = "";
+    (A.tiles || []).forEach(function (t) {
+      var b = document.createElement("button");
+      b.className = "tile";
+      b.innerHTML = '<span class="ic">' + t.icon + '</span><span class="t">' + esc(t.label) + '</span><span class="d">' + esc(t.desc || "") + '</span>';
+      b.addEventListener("click", function () { if (t.view) showView(t.view); else if (t.url) go(t.url); });
+      tiles.appendChild(b);
+    });
+    var hf = $("homeFeatures");
+    hf.innerHTML = "";
+    (A.homeCards || []).forEach(function (c) {
+      var d = document.createElement("div");
+      d.className = "card";
+      d.innerHTML = "<h3>" + esc(c.title) + "</h3><p>" + esc(c.text) + "</p>" +
+        '<div class="btnrow"><button class="btn">' + esc(c.cta) + "</button></div>";
+      d.querySelector("button").addEventListener("click", function () { if (c.view) showView(c.view); else if (c.url) go(c.url); });
+      hf.appendChild(d);
+    });
+    $("essentialsBody").innerHTML = A.essentialsHtml || "";
+    bindGoButtons($("essentialsBody"));
+  }
+
+  /* ---------- reminders (shared engine) ---------- */
+  var REM_KEY = SLUG + "_reminders";
+  function loadReminders() {
+    try {
+      var raw = localStorage.getItem(REM_KEY);
+      if (raw) return JSON.parse(raw) || [];
+      if (bridge() && bridge().getReminders) {
+        var n = bridge().getReminders();
+        if (n) { var arr = JSON.parse(n); if (Array.isArray(arr) && arr.length) { localStorage.setItem(REM_KEY, n); return arr; } }
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveReminders(list) {
+    try { localStorage.setItem(REM_KEY, JSON.stringify(list)); } catch (e) {}
+    try { if (bridge() && bridge().saveReminders) bridge().saveReminders(JSON.stringify(list)); } catch (e) {}
+  }
+  function renderReminders() {
+    var list = loadReminders();
+    var el = $("reminderList");
+    if (!el) return;
+    if (!list.length) {
+      el.innerHTML = '<div class="card"><p>No reminders yet. Add the dates your crew cannot afford to miss.</p></div>';
+      return;
+    }
+    el.innerHTML = list.slice().sort(function (a, b) { return a.dateMillis - b.dateMillis; }).map(function (r) {
+      var d = new Date(r.dateMillis);
+      return '<div class="card"><h3>' + esc(r.label || r.title) + '</h3><p>' +
+        esc(d.toLocaleDateString(undefined, { weekday: "short", month: "long", day: "numeric", year: "numeric" })) +
+        ' · nudge ' + r.leadDays + ' days before</p>' +
+        '<div class="btnrow"><button class="btn alt small" data-del="' + esc(r.id) + '">Remove</button></div></div>';
+    }).join("");
+    el.querySelectorAll("[data-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-del");
+        saveReminders(loadReminders().filter(function (r) { return r.id !== id; }));
+        renderReminders();
+        toast("Reminder removed");
+      });
+    });
+  }
+  function initReminders() {
+    var typeSel = $("remType");
+    if (!typeSel) return;
+    (A.reminderTypes || []).forEach(function (t) {
+      var o = document.createElement("option");
+      o.value = t; o.textContent = t; typeSel.appendChild(o);
+    });
+    $("remSave").addEventListener("click", function () {
+      var who = $("remWho").value.trim();
+      var dateVal = $("remDate").value;
+      if (!dateVal) { toast("Pick the date first"); return; }
+      var type = typeSel.value;
+      var dateMillis = new Date(dateVal + "T12:00:00").getTime();
+      var list = loadReminders();
+      var entry = {
+        id: "rem" + Date.now(),
+        label: type + (who ? " — " + who : ""),
+        title: (A.reminderTitle || "Reminder") + ": " + type,
+        body: (A.reminderBody || "Coming up: ") + type + (who ? " for " + who : "") + ". " + (A.reminderBodyTail || ""),
+        dateMillis: dateMillis,
+        leadDays: parseInt($("remLead").value, 10) || 7,
+        url: A.reminderUrl || ""
+      };
+      list.push(entry);
+      saveReminders(list);
+      renderReminders();
+      coreAction();
+      toast("Reminder set — we'll nudge you in time");
+    });
+    renderReminders();
+  }
+
+  /* ---------- Cards: decks + e-card ---------- */
+  function initDecks() {
+    var grid = $("deckGrid");
+    if (!grid || !A.decks) return;
+    grid.innerHTML = A.decks.map(function (d, i) {
+      return '<div class="deck" data-i="' + i + '"><img src="' + esc(d.img) + '" alt="">' +
+        '<div class="dn">' + esc(d.name) + (d.firstLook ? ' <span class="badge soft">FIRST LOOK</span>' : '') + '</div>' +
+        '<div class="dp">' + esc(d.suits) + '<br>$29.99 · 54 cards + 2 jokers</div></div>';
+    }).join("");
+    grid.querySelectorAll(".deck").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var d = A.decks[parseInt(el.getAttribute("data-i"), 10)];
+        if (d) go(d.url);
+      });
+    });
+  }
+  var ecardSel = 0;
+  function initEcard() {
+    var wrap = $("ecardDesigns");
+    if (!wrap || !A.ecardDesigns) return;
+    function drawChips() {
+      wrap.innerHTML = A.ecardDesigns.map(function (d, i) {
+        return '<button class="chip' + (i === ecardSel ? " on" : "") + '" data-i="' + i + '">' +
+          esc(d.name) + (d.exclusive ? " · APP-ONLY" : "") + "</button>";
+      }).join("");
+      wrap.querySelectorAll(".chip").forEach(function (c) {
+        c.addEventListener("click", function () {
+          ecardSel = parseInt(c.getAttribute("data-i"), 10);
+          $("ecardImg").src = A.ecardDesigns[ecardSel].img;
+          drawChips();
+        });
+      });
+    }
+    $("ecardImg").src = A.ecardDesigns[0].img;
+    drawChips();
+    $("ecardSend").addEventListener("click", function () {
+      var design = A.ecardDesigns[ecardSel];
+      var msg = $("ecardMsg").value.trim();
+      var from = $("ecardFrom").value.trim();
+      var cv = $("ecardCanvas"), ctx = cv.getContext("2d");
+      var img = new Image();
+      img.onload = function () {
+        var W = cv.width, H = cv.height;
+        var scale = Math.max(W / img.width, H / img.height);
+        var dw = img.width * scale, dh = img.height * scale;
+        ctx.fillStyle = "#10151d"; ctx.fillRect(0, 0, W, H);
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        var bandH = 218;
+        ctx.fillStyle = "rgba(10,14,20,0.88)";
+        ctx.fillRect(0, H - bandH, W, bandH);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 37px Roboto, Arial, sans-serif";
+        var words = (msg || "Thinking of you — stay safe out there.").split(/\s+/);
+        var lines = [], line = "";
+        words.forEach(function (w) {
+          var test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > W - 90 && line) { lines.push(line); line = w; } else line = test;
+        });
+        if (line) lines.push(line);
+        lines.slice(0, 3).forEach(function (l, i) { ctx.fillText(l, 45, H - bandH + 58 + i * 46); });
+        ctx.font = "700 30px Roboto, Arial, sans-serif";
+        ctx.fillStyle = "#ffd166";
+        if (from) ctx.fillText("— " + from, 45, H - 62);
+        ctx.font = "600 24px Roboto, Arial, sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.fillText("1st Responder Cards · 1strespondercards.com", 45, H - 24);
+        var b64 = cv.toDataURL("image/png").split(",")[1];
+        var text = "Sent you a card" + (from ? " — " + from : "") +
+          ". Make your own free in the 1st Responder Cards app, or get it printed & mailed: https://1strespondercards.com/shop/";
+        if (bridge() && bridge().shareImage) {
+          bridge().shareImage(b64, "responder-ecard.png", text);
+          coreAction();
+        } else if (navigator.share) {
+          navigator.share({ title: "1st Responder Cards e-card", text: text }).catch(function () {});
+          coreAction();
+        } else {
+          toast("Sharing isn't available in this preview");
+        }
+      };
+      img.src = design.img;
+    });
+  }
+
+  /* ---------- Press Pause: breathing ---------- */
+  var breathTimer = null, breathState = null;
+  function streakInfo() {
+    var key = SLUG + "_breath_days";
+    var days = [];
+    try { days = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var streak = 0, cursor = today.getTime();
+    if (days.indexOf(cursor) < 0) cursor -= 86400000;
+    while (days.indexOf(cursor) >= 0) { streak++; cursor -= 86400000; }
+    return { days: days, streak: streak, todayDone: days.indexOf(today.getTime()) >= 0 };
+  }
+  function renderStreak() {
+    var el = $("breathStreak");
+    if (!el) return;
+    var s = streakInfo();
+    el.textContent = s.streak > 0 ? ("Reset streak: " + s.streak + (s.streak === 1 ? " day" : " days") + (s.todayDone ? " · today done" : " · do today's reset")) : "Start your reset streak today";
+  }
+  function initBreathe() {
+    var wrap = $("breathPatterns");
+    if (!wrap || !A.breathPatterns) return;
+    var sel = 0;
+    function draw() {
+      wrap.innerHTML = A.breathPatterns.map(function (p, i) {
+        return '<button class="chip' + (i === sel ? " on" : "") + '" data-i="' + i + '">' + esc(p.name) + "</button>";
+      }).join("");
+      wrap.querySelectorAll(".chip").forEach(function (c) {
+        c.addEventListener("click", function () { sel = parseInt(c.getAttribute("data-i"), 10); stopBreath(); draw(); });
+      });
+    }
+    draw(); renderStreak();
+    function stopBreath() {
+      if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
+      breathState = null;
+      $("breathCircle").style.transform = "scale(1)";
+      $("breathCircle").textContent = "Ready";
+      $("breathMeta").textContent = "";
+      $("breathStart").classList.remove("hidden");
+      $("breathStop").classList.add("hidden");
+    }
+    $("breathStop").addEventListener("click", stopBreath);
+    $("breathStart").addEventListener("click", function () {
+      var p = A.breathPatterns[sel];
+      var startedAt = Date.now();
+      var totalMs = (p.totalSecs || 0) * 1000;
+      var phaseIdx = 0;
+      $("breathStart").classList.add("hidden");
+      $("breathStop").classList.remove("hidden");
+      function finish() {
+        stopBreath();
+        $("breathCircle").textContent = "Done";
+        var s = streakInfo();
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        if (s.days.indexOf(today.getTime()) < 0) {
+          s.days.push(today.getTime());
+          try { localStorage.setItem(SLUG + "_breath_days", JSON.stringify(s.days)); } catch (e) {}
+        }
+        renderStreak();
+        coreAction();
+        toast("Reset complete — streak saved");
+      }
+      function nextPhase() {
+        if (totalMs && Date.now() - startedAt >= totalMs) { finish(); return; }
+        var ph = p.phases[phaseIdx % p.phases.length];
+        phaseIdx++;
+        var circle = $("breathCircle");
+        circle.textContent = ph[0];
+        circle.style.transitionDuration = (ph[1] * 1000) + "ms";
+        circle.style.transform = ph[2] ? "scale(" + ph[2] + ")" : "scale(1)";
+        var left = totalMs ? Math.max(0, Math.round((totalMs - (Date.now() - startedAt)) / 1000)) : null;
+        $("breathMeta").textContent = p.name + (left != null ? " · " + left + "s left" : " · round " + Math.ceil(phaseIdx / p.phases.length) + " of " + (p.rounds || "∞"));
+        if (!totalMs && phaseIdx >= p.phases.length * (p.rounds || 1)) { finish(); return; }
+        breathTimer = setTimeout(nextPhase, ph[1] * 1000);
+      }
+      nextPhase();
+    });
+  }
+
+  /* ---------- Press Pause: schedule / planning ---------- */
+  function initSchedule() {
+    if (!$("planCal")) return;
+    $("planCal").addEventListener("click", function () {
+      var v = $("planDate").value;
+      if (!v) { toast("Pick a target date first"); return; }
+      var begin = new Date(v + "T09:00:00").getTime();
+      if (bridge() && bridge().addToCalendar) {
+        bridge().addToCalendar("Press Pause Wellness — wellness day", begin, begin + 3600000,
+          "Request your quote: " + A.quoteUrl + " · Packages from $250. Sessions run 10/15/20 minutes per person; each chair needs a 6x6 ft space.",
+          "Our workplace");
+        coreAction();
+      } else { toast("Calendar isn't available in this preview"); }
+    });
+    $("planQuote").addEventListener("click", function () { go(A.quoteUrl); });
+  }
+
+  /* ---------- Healthy U: body map / rebook / care ---------- */
+  function initBodymap() {
+    var wrap = $("bodymap");
+    if (!wrap || !A.zones) return;
+    function figure(label, zones) {
+      var s = '<svg viewBox="0 0 200 340" role="img" aria-label="' + label + ' body">';
+      s += '<circle cx="100" cy="30" r="20" fill="var(--chip)" stroke="var(--accent)" stroke-width="1.4"/>';
+      s += '<rect x="72" y="54" width="56" height="105" rx="20" fill="var(--chip)" stroke="var(--accent)" stroke-width="1.4"/>';
+      s += '<rect x="42" y="60" width="20" height="88" rx="10" fill="var(--chip)" stroke="var(--accent)" stroke-width="1.4"/>';
+      s += '<rect x="138" y="60" width="20" height="88" rx="10" fill="var(--chip)" stroke="var(--accent)" stroke-width="1.4"/>';
+      s += '<rect x="74" y="162" width="22" height="120" rx="10" fill="var(--chip)" stroke="var(--accent)" stroke-width="1.4"/>';
+      s += '<rect x="104" y="162" width="22" height="120" rx="10" fill="var(--chip)" stroke="var(--accent)" stroke-width="1.4"/>';
+      zones.forEach(function (z) {
+        s += '<circle class="zone" data-zone="' + z.id + '" cx="' + z.x + '" cy="' + z.y + '" r="11"/>';
+        var lx = (z.lx != null ? z.lx : z.x), ly = (z.ly != null ? z.ly : z.y - 16);
+        s += '<text class="zonetext" x="' + lx + '" y="' + ly + '"' + (z.anchor ? ' style="text-anchor:' + z.anchor + '"' : '') + '>' + esc(z.short) + "</text>";
+      });
+      s += "</svg>";
+      return s;
+    }
+    wrap.innerHTML = figure("Front", A.zones.filter(function (z) { return z.view === "front"; })) +
+                     figure("Back", A.zones.filter(function (z) { return z.view === "back"; }));
+    wrap.querySelectorAll(".zone").forEach(function (c) {
+      c.addEventListener("click", function () {
+        wrap.querySelectorAll(".zone").forEach(function (o) { o.classList.remove("on"); });
+        c.classList.add("on");
+        var z = A.zones.filter(function (q) { return q.id === c.getAttribute("data-zone"); })[0];
+        if (!z) return;
+        try { localStorage.setItem(SLUG + "_lastzone", JSON.stringify({ zone: z.id, label: z.label, duration: z.rec.duration, price: z.rec.price })); } catch (e) {}
+        $("zoneResult").innerHTML = '<div class="card"><h3>' + esc(z.label) + " — " + esc(z.rec.focus) + "</h3><p>" +
+          esc(z.rec.note) + "</p><p style='margin-top:8px'><b>Techniques that fit:</b> " + esc(z.rec.techniques) + "</p>" +
+          '<p style="margin-top:4px"><b>Most clients pick:</b> ' + esc(z.rec.duration) + " · " + esc(z.rec.price) + "</p>" +
+          '<div class="btnrow"><button class="btn" id="zoneCall">Call to book</button>' +
+          '<button class="btn alt" id="zoneWeb">Book on the web</button></div></div>';
+        $("zoneCall").addEventListener("click", function () {
+          coreAction();
+          if (bridge() && bridge().dial) bridge().dial(A.phoneRaw); else window.location.href = "tel:" + A.phoneRaw;
+        });
+        $("zoneWeb").addEventListener("click", function () { coreAction(); go(A.bookUrl); });
+        $("zoneResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+  function initRebook() {
+    var el = $("rebookBody");
+    if (!el) return;
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem(SLUG + "_lastzone") || "null"); } catch (e) {}
+    var usual = last ? ("Your usual: <b>" + esc(last.label) + "</b> · " + esc(last.duration) + " · " + esc(last.price)) :
+      "New here? Most first sessions are the 60-minute integrative massage — every specialty technique included at no extra charge.";
+    el.innerHTML = '<div class="card"><h3>' + (last ? "Rebook your usual" : "Book a session") + "</h3><p>" + usual + "</p>" +
+      '<div class="btnrow"><button class="btn" id="rbCall">Call (407) 694-8102</button>' +
+      '<button class="btn alt" id="rbWeb">Book on the web</button></div>' +
+      '<p class="note">1964 Howell Branch Rd, Ste. 200, Winter Park, FL · By appointment only · License MM47095</p></div>';
+    $("rbCall").addEventListener("click", function () {
+      coreAction();
+      if (bridge() && bridge().dial) bridge().dial(A.phoneRaw); else window.location.href = "tel:" + A.phoneRaw;
+    });
+    $("rbWeb").addEventListener("click", function () { coreAction(); go(A.bookUrl); });
+    var apptBtn = $("apptSave");
+    if (apptBtn) apptBtn.addEventListener("click", function () {
+      var v = $("apptWhen").value;
+      if (!v) { toast("Pick your appointment time first"); return; }
+      var when = new Date(v).getTime();
+      var list = loadReminders();
+      list.push({
+        id: "appt" + Date.now(), label: "Massage appointment",
+        title: "Healthy U appointment today",
+        body: "Your massage is today. Before-care: arrive a few minutes early, hydrate, and tell your therapist about pressure and focus areas. Details in the app under Before & After Care.",
+        dateMillis: when, leadDays: 0, url: "view:care"
+      });
+      saveReminders(list);
+      coreAction();
+      toast("Reminder set — see you soon");
+    });
+  }
+  function initCare() {
+    var el = $("careBody");
+    if (el && A.careHtml) el.innerHTML = A.careHtml;
+  }
+
+  /* ---------- ShiftWorx: wishlist ---------- */
+  var WISH_KEY = SLUG + "_wish";
+  function loadWish() { try { return JSON.parse(localStorage.getItem(WISH_KEY) || "{}"); } catch (e) { return {}; } }
+  function saveWish(w) {
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(w)); } catch (e) {}
+    try { if (bridge() && bridge().saveWishlist) bridge().saveWishlist(JSON.stringify(w)); } catch (e) {}
+  }
+  function allProducts() {
+    var byId = {};
+    (A.products || []).forEach(function (p) { byId[p.productId] = p; });
+    feedItems(["product"]).forEach(function (p) { if (p.productId) byId[p.productId] = p; });
+    return Object.keys(byId).map(function (k) { return byId[k]; });
+  }
+  function prodCard(p, wish) {
+    var on = !!wish[p.productId];
+    return '<div class="card"><div class="prod">' +
+      (p.img ? '<img src="' + esc(p.img) + '" alt="" onerror="this.style.display=\'none\'">' : "") +
+      '<div><div class="pn">' + esc(p.title) + '</div><div class="pp">$' + (p.priceCents / 100).toFixed(2) +
+      (p.category ? ' · ' + esc(p.category) : "") + '</div></div>' +
+      '<button class="heart" data-wish="' + esc(p.productId) + '" aria-label="wishlist">' + (on ? "❤️" : "🤍") + "</button></div>" +
+      '<div class="btnrow"><button class="btn small" data-go="' + esc(p.url) + '">View product</button></div></div>';
+  }
+  function renderProducts() {
+    var listEl = $("prodList"), wishEl = $("wishList");
+    if (!listEl && !wishEl) return;
+    var wish = loadWish();
+    var prods = allProducts();
+    if (listEl) {
+      listEl.innerHTML = prods.length ? prods.map(function (p) { return prodCard(p, wish); }).join("") :
+        '<div class="card"><p>Featured products load here — check back after the next update check.</p></div>';
+    }
+    if (wishEl) {
+      var mine = prods.filter(function (p) { return wish[p.productId]; });
+      wishEl.innerHTML = mine.length ? mine.map(function (p) { return prodCard(p, wish); }).join("") :
+        '<div class="card"><p>Nothing on the list yet. Heart a product below and we will watch its price and stock for you.</p></div>';
+    }
+    [listEl, wishEl].forEach(function (root) {
+      if (!root) return;
+      bindGoButtons(root);
+      root.querySelectorAll("[data-wish]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-wish");
+          var w = loadWish();
+          var prod = allProducts().filter(function (p) { return p.productId === id; })[0];
+          if (w[id]) { delete w[id]; toast("Removed from wishlist"); }
+          else { w[id] = prod ? prod.priceCents : 0; coreAction(); toast("Watching it — price drops & restocks will ping you"); }
+          saveWish(w);
+          renderProducts();
+        });
+      });
+    });
+  }
+  function initTrack() {
+    var b = $("trackOpen");
+    if (b) b.addEventListener("click", function () { go(A.trackUrl); });
+  }
+
+  /* ---------- wire up ---------- */
+  $("feedRefresh").addEventListener("click", function () {
+    if (window.NotifyBridge && NotifyBridge.refreshFeed) { NotifyBridge.refreshFeed(); toast("Checking for updates…"); }
+    else { loadFeed(); renderFeed(); toast("You're up to date"); }
+  });
+  renderHome();
+  loadFeed();
+  renderFeed();
+  initDecks();
+  initEcard();
+  initReminders();
+  initBreathe();
+  initSchedule();
+  initBodymap();
+  initRebook();
+  initCare();
+  initTrack();
+  var startView = "home";
+  var m = /view=([a-z]+)/.exec(location.hash || "");
+  if (m) startView = m[1];
+  showView(startView);
+})();
+</script>
+</body>
+</html>

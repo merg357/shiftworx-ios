@@ -1,0 +1,6 @@
+{
+  "appId": "com.mergifystudios.shiftworx",
+  "appName": "ShiftWorx",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
