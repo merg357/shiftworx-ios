@@ -77,8 +77,8 @@ jobs:
           BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
           P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
           BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
-          PROFILE_NAME: FRS Planner App Store
-          PROFILE_UUID: 92e16b0f-eda4-472e-b0bb-89fe37c2121d
+          PROFILE_NAME: ShiftWorx App Store
+          PROFILE_UUID: de98c49e-cc7c-448f-9f5b-a2df6c248b86
         run: |
           set -euo pipefail
           mkdir -p ~/.appstoreconnect/private_keys
@@ -112,7 +112,7 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>provisioningProfiles</key>
             <dict>
-              <key>com.mergifystudios.frsplanner</key><string>${PROFILE_NAME}</string>
+              <key>com.mergifystudios.shiftworx</key><string>${PROFILE_NAME}</string>
             </dict>
           </dict>
           </plist>
